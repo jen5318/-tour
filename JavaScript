@@ -1,0 +1,70 @@
+const seasonData = {
+  spring: {
+    day: { badge: '春・白晝｜和紙櫻枝與微風', title: '🌸 春季委託｜VTuber 立繪與角色設定', desc: '白天飄落粉櫻，拖曳滑鼠會灑出花瓣與蝶影；適合新企劃與出道視覺。', pool: '春・白晝' },
+    night: { badge: '春・黑夜｜夜櫻燈籠與草浪', title: '🏮 春夜委託｜夜櫻人設與角色差分', desc: '紫藤夜櫻暮色搭配隨風擺動的草浪，適合審閱角色光影與髮絲。', pool: '春・黑夜' },
+    meta: '均價 NT$ 18,000–45,000',
+    posterKicker: 'SPRING ATELIER POSTER',
+    posterTitle: '《花見帖・春風與立繪》',
+    posterSub: '策展主視覺示範・委tour 館藏 #WT-01',
+    posterImg: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80',
+    specialName: '🌸 櫻花墨暈',
+    specialHint: '春季限定特殊筆刷：櫻花墨暈；拖曳時帶出柔粉花瓣暈染。',
+    items: [
+      { name: '星穹歌姬出道立繪', artist: 'Mori 繪室', price: 'NT$ 24,000', img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80' },
+      { name: '三視圖設定與服裝表', artist: '青檸工作室', price: 'NT$ 18,000', img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80' }
+    ],
+    gacha: ['粉櫻夜燈 VTuber 立繪', '春雨精靈角色三視圖', '花瓣披風見習歌姬'],
+    colors: ['#E2A3B3', '#F5D5DE', '#FAF7F2', '#C47689']
+  },
+  summer: {
+    day: { badge: '夏・白晝｜和紙海報與日光微塵', title: '☀️ 夏季委託｜品牌主視覺、海報與祭典 KV', desc: '白晝呈現苔綠和紙海報感，切到黑夜則轉為青苔夏夜與螢火蟲微光。', pool: '夏・白晝' },
+    night: { badge: '夏・黑夜｜夏夜螢火蟲與屋台燈', title: '🪲 夏夜委託｜祭典海報與螢火氛圍插畫', desc: '螢火蟲在畫面中緩慢明滅，適合對照夜間宣傳圖與策展海報。', pool: '夏・黑夜' },
+    meta: '均價 NT$ 8,000–22,000',
+    posterKicker: 'SUMMER EXHIBITION POSTER',
+    posterTitle: '《夏祭海報・午后與螢火》',
+    posterSub: '策展主視覺示範・委tour 館藏 #WT-04',
+    posterImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+    specialName: '🪲 螢火光筆',
+    specialHint: '夏季限定特殊筆刷：螢火光筆（保留你喜歡的微光感）。',
+    items: [
+      { name: '夏日祭典主視覺海報', artist: '白晝企劃', price: 'NT$ 14,500', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80' },
+      { name: '螢火溪谷聯名 KV', artist: '霓虹工場', price: 'NT$ 16,000', img: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80' }
+    ],
+    gacha: ['螢火蟲溪畔的夏日 KV', '屋頂煙火祭典主視覺', '海邊和紙海報聯名圖'],
+    colors: ['#A9D68A', '#E6CFA0', '#C96A55', '#FAF7F2']
+  },
+  autumn: {
+    day: { badge: '秋・白晝｜焙茶楓葉與書封', title: '🍁 秋季委託｜書籍封面、專輯視覺與背景', desc: '白天飄落暖橘楓葉，切到黑夜則轉為琥珀銀杏夜與柔和落葉。', pool: '秋・白晝' },
+    night: { badge: '秋・黑夜｜銀杏落葉與深夜書房', title: '🍂 秋夜委託｜敘事背景與專輯夜版封面', desc: '琥珀暮色搭配金黃銀杏葉，適合長篇企劃與黑膠封套。', pool: '秋・黑夜' },
+    meta: '均價 NT$ 10,000–28,000',
+    posterKicker: 'AUTUMN FOLIO POSTER',
+    posterTitle: '《錦秋書封・銀杏與楓影》',
+    posterSub: '策展主視覺示範・委tour 館藏 #WT-09',
+    posterImg: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80',
+    specialName: '🍁 楓銀金粉',
+    specialHint: '秋季限定特殊筆刷：楓銀金粉，適合書封描金與秋葉層次。',
+    items: [
+      { name: '霧藍散文集封面＋書腰', artist: '霧藍書房', price: 'NT$ 16,000', img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80' },
+      { name: '深夜唱片行背景美術', artist: '星野繪房', price: 'NT$ 14,000', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80' }
+    ],
+    gacha: ['楓葉車站的深夜唱片行', '銀杏大道下的書店封面', '獨立樂團黑膠內頁插畫'],
+    colors: ['#DFB16B', '#B36A3E', '#E8C88A', '#FAF7F2']
+  },
+  winter: {
+    day: { badge: '冬・白晝｜晴雪與湯煙小屋', title: '❄️ 冬季委託｜Live2D 拆件、差分與貼圖', desc: '白天飄落晴雪，夜晚則在遠景亮起雪國町屋燈火與溫泉湯煙。', pool: '冬・白晝' },
+    night: { badge: '冬・黑夜｜町燈雪花與溫泉猴', title: '♨️ 冬夜委託｜雪町燈火與直播表情差分', desc: '遠景窗燈與雪晶交錯，方便檢視去背邊緣與冬裝差分。', pool: '冬・黑夜' },
+    meta: '均價 NT$ 3,200–16,000',
+    posterKicker: 'WINTER ONSEN POSTER',
+    posterTitle: '《雪町湯煙・冬夜差分集》',
+    posterSub: '策展主視覺示範・委tour 館藏 #WT-12',
+    posterImg: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=80',
+    specialName: '❄️ 霜雪粉彩',
+    specialHint: '冬季限定特殊筆刷：霜雪粉彩（不走螢光，改為柔和霧藍粉彩）。',
+    items: [
+      { name: 'Live2D 拆件與 6 款差分', artist: 'PixelBoy_TW', price: 'NT$ 9,800', img: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=600&q=80' },
+      { name: '雪國 Q 版貼圖 12 入', artist: '雪球社', price: 'NT$ 5,500', img: 'https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=600&q=80' }
+    ],
+    gacha: ['雪町燈火下的 VTuber 差分', '圍圍巾的 8 款直播貼圖', '溫泉雪猴吉祥物拆件'],
+    colors: ['#9EC5D9', '#DCEAF2', '#FAF7F2', '#7BA5BD']
+  }
+};

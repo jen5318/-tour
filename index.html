@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-tod="day" data-season="summer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>委tour 繪圖委託交易平台｜日系文青四季策展版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bgSceneryCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="seasonCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div id="toast" role="status" aria-live="polite">✨</div>
+
+  <!-- 四季巡禮謝幕舞台（左右升起 SVG 場景 + 綻放煙火 + 降下） -->
+  <div id="finaleStage" class="finale-stage" aria-hidden="true">
+    <canvas id="finaleFireworkCanvas"></canvas>
+    <div class="finale-prop finale-left" id="finaleLeft"></div>
+    <div class="finale-prop finale-right" id="finaleRight"></div>
+    <div class="finale-caption" id="finaleCaption">🏮 夏祭委託完成・花火綻放</div>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">委</span>
+        <span class="brand-text">委<em>tour</em></span>
+        <span class="brand-sub">ATELIER</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#marketplace" data-i18n="nav_market">四季策展館</a>
+        <a href="#playground" data-i18n="nav_play">塗鴉與扭蛋</a>
+        <a href="#brush-lab" data-i18n="nav_lab">筆觸與試算</a>
+        <a href="#commission" data-i18n="nav_hub">里程碑與參考板</a>
+        <a href="#guide" data-i18n="nav_guide">巡禮指南</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="seg-control" id="todBar" role="group" aria-label="日夜模式">
+          <button type="button" data-tod-btn="day" class="tod-btn active">☀️ 白晝</button>
+          <button type="button" data-tod-btn="night" class="tod-btn">🌙 黑夜</button>
+        </div>
+
+        <select id="langSelect" class="lang-select" aria-label="語言切換">
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="en">EN</option>
+        </select>
+
+        <button type="button" id="openModalBtn" class="btn-accent" data-i18n="cta_post">發布委託</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + 隨季節切換的主視覺海報放大鏡 -->
+  <section id="home" class="hero-section">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="stamp-pill">
+          <span class="dot"></span>
+          <span id="atmosphereBadge">夏・白晝｜和紙海報與日光微塵</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero_title">
+          把每一次繪圖委託，收進四季日夜的策展票券裡。
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          保留和紙藝廊的留白與溫潤色調：春夜草浪與蝶舞、夏夜螢火微光、秋夜銀杏落葉、冬夜町燈雪花，手機與電腦皆可順暢互動。
+        </p>
+        <div class="hero-actions">
+          <a href="#marketplace" class="btn-accent" data-i18n="btn_explore">逛四季委託策展館</a>
+          <a href="#brush-lab" class="btn-ghost" data-i18n="btn_calc">試算委託報價</a>
+          <button type="button" id="previewFinaleBtn" class="btn-ghost" data-i18n="btn_finale">預覽本季謝幕煙火</button>
+        </div>
+
+        <div class="ticket-strip">
+          <div class="ticket-cell">
+            <strong>100%</strong>
+            <span data-i18n="stat_escrow">里程碑託管</span>
+          </div>
+          <div class="ticket-cell">
+            <strong>8 景</strong>
+            <span data-i18n="stat_scenes">四季日夜氛圍</span>
+          </div>
+          <div class="ticket-cell">
+            <strong>AI 盾</strong>
+            <span data-i18n="stat_guard">浮水印與比對</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="paper-card mag-card poster-frame">
+          <div class="poster-kicker">
+            <span id="posterSeasonLabel">SUMMER EXHIBITION POSTER</span>
+            <span class="mono-tag">2.2x</span>
+          </div>
+          <div class="magnifier-container" id="magBox">
+            <img id="magImg" src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=80" alt="四季主視覺海報" />
+            <div id="magGlass" class="magnifier-glass"></div>
+          </div>
+          <div class="mag-footer">
+            <div>
+              <div class="mag-title" id="posterTitle">《夏祭海報・午后與螢火》</div>
+              <div class="mag-artist" id="posterSub">策展主視覺示範・委tour 館藏 #WT-04</div>
+            </div>
+            <button type="button" id="heroFavBtn" class="btn-ghost sm" data-i18n="btn_fav">收藏 ＋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四季委託策展館 -->
+  <section id="marketplace" class="section-pad">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">SEASONAL GALLERY</span>
+          <h2 data-i18n="season_heading">四季委託策展館</h2>
+        </div>
+        <div class="season-bar" id="seasonBar">
+          <button type="button" data-season="spring" class="season-btn">🌸 春・立繪</button>
+          <button type="button" data-season="summer" class="season-btn active">☀️ 夏・海報</button>
+          <button type="button" data-season="autumn" class="season-btn">🍁 秋・封面</button>
+          <button type="button" data-season="winter" class="season-btn">❄️ 冬・拆件</button>
+        </div>
+      </div>
+
+      <div class="paper-card season-banner">
+        <div>
+          <div id="seasonTitle" class="season-title">☀️ 夏季委託｜品牌主視覺、海報與祭典 KV</div>
+          <p id="seasonDesc" class="season-desc">白晝呈現溫潤海報光感，切到黑夜則轉為青苔夏夜與螢火蟲微光。</p>
+        </div>
+        <div id="seasonMeta" class="season-meta tabular-nums">均價 NT$ 8,000–22,000</div>
+      </div>
+
+      <div id="marketGrid" class="market-grid"></div>
+    </div>
+  </section>
+
+  <!-- 互動工坊：草稿塗鴉板 + 連動四季的靈感扭蛋機 -->
+  <section id="playground" class="section-pad border-top">
+    <div class="wrap grid-play">
+      <div class="paper-card play-main">
+        <div class="card-head-row">
+          <div>
+            <span class="eyebrow">SKETCHPAD</span>
+            <h2 data-i18n="pad_title">委託前「靈魂草稿」塗鴉板</h2>
+            <p class="muted-sm" data-i18n="pad_desc">支援滑鼠與手機觸控，畫完可直接下載 PNG 附給繪師。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="clearCanvasBtn" class="btn-ghost sm">清除</button>
+            <button type="button" id="downloadSketchBtn" class="btn-accent sm">下載 PNG</button>
+          </div>
+        </div>
+
+        <div class="brush-bar" id="brushToolbar">
+          <span class="brush-label">筆刷：</span>
+          <button type="button" data-color="#2F2D2B" class="swatch active" style="background:#2F2D2B;"></button>
+          <button type="button" data-color="#C96A55" class="swatch" style="background:#C96A55;"></button>
+          <button type="button" data-color="#C87D91" class="swatch" style="background:#C87D91;"></button>
+          <button type="button" data-color="#B06A3E" class="swatch" style="background:#B06A3E;"></button>
+          <button type="button" data-color="#5B7E96" class="swatch" style="background:#5B7E96;"></button>
+          <input type="range" id="brushSize" min="2" max="24" value="5" class="brush-range" />
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="drawCanvas" width="700" height="300"></canvas>
+        </div>
+      </div>
+
+      <div id="gacha" class="paper-card play-side">
+        <div>
+          <span class="eyebrow">SEASONAL GACHA</span>
+          <h2>四季日夜靈感扭蛋機 🎰</h2>
+          <p class="muted-sm">依目前選擇的季節與白晝／黑夜抽題，例如夏夜螢火祭或冬夜溫泉差分。</p>
+        </div>
+
+        <div id="gachaBox" class="gacha-box">
+          <div class="gacha-emoji" id="gachaEmoji">🏮</div>
+          <div class="gacha-result" id="gachaResult">點擊下方按鈕抽取你的委託靈感！</div>
+          <div class="gacha-pool" id="gachaBudget">目前扭蛋池：夏・白晝</div>
+        </div>
+
+        <button type="button" id="spinGachaBtn" class="btn-accent full">🎲 轉一顆靈感扭蛋！</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 筆觸預覽器 + 委託報價試算器 -->
+  <section id="brush-lab" class="section-pad border-top">
+    <div class="wrap grid-lab">
+      <div class="paper-card lab-card">
+        <div class="card-head-row">
+          <div>
+            <span class="eyebrow">BRUSH PREVIEW</span>
+            <h3>筆觸質感預覽器</h3>
+          </div>
+          <div class="btn-row" id="strokePresetBar">
+            <button type="button" data-stroke="ink" class="stroke-btn active">墨線鋼筆</button>
+            <button type="button" data-stroke="marker" class="stroke-btn">和紙麥克</button>
+            <button type="button" data-stroke="special" class="stroke-btn" id="specialBrushBtn">🪲 螢火光筆</button>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="strokeCanvas" width="600" height="190"></canvas>
+        </div>
+        <p class="muted-sm" id="brushHint">夏季限定特殊筆刷：螢火光筆；切到春／秋／冬會自動換成對應質感。</p>
+      </div>
+
+      <div class="paper-card lab-card">
+        <span class="eyebrow">QUOTE ESTIMATOR</span>
+        <h3>委託報價與託管試算器</h3>
+        <div class="calc-grid">
+          <label class="field">
+            <span>四季案型</span>
+            <select id="calcType">
+              <option value="24000">🌸 春・角色立繪 (NT$ 24,000)</option>
+              <option value="14500" selected>☀️ 夏・主視覺海報 (NT$ 14,500)</option>
+              <option value="16000">🍁 秋・書籍封面 (NT$ 16,000)</option>
+              <option value="9800">❄️ 冬・拆件差分 (NT$ 9,800)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>授權範圍</span>
+            <select id="calcLicense">
+              <option value="1">個人收藏 (1.0x)</option>
+              <option value="1.5">VTuber 商用 (1.5x)</option>
+              <option value="2">買斷授權 (2.0x)</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc-summary">
+          <div>
+            <div class="muted-sm">預估總額（建議 3 期里程碑託管）</div>
+            <div id="calcTotal" class="calc-total tabular-nums">NT$ 14,500</div>
+          </div>
+          <button type="button" id="applyCalcBtn" class="btn-accent sm">帶入發布委託</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 委託中心：互動里程碑 + 可上傳圖片的拖曳參考板 -->
+  <section id="commission" class="section-pad subtle-band">
+    <div class="wrap stack-lg">
+      <div class="paper-card">
+        <div class="card-head-row">
+          <h3>互動里程碑軸（點擊解鎖託管款，完稿觸發四季謝幕煙火）</h3>
+          <span class="milestone-amount tabular-nums">NT$ <span id="releasedAmount">0</span></span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+        <div class="milestone-grid" id="milestoneGroup">
+          <button type="button" data-step="1" class="ms-btn">
+            <div class="ms-top"><span>① 草稿確認</span><span class="tabular-nums">30%</span></div>
+            <p>解鎖 NT$ 3,000 託管款</p>
+          </button>
+          <button type="button" data-step="2" class="ms-btn">
+            <div class="ms-top"><span>② 線稿與鋪色</span><span class="tabular-nums">40%</span></div>
+            <p>累計解鎖 NT$ 7,000 託管款</p>
+          </button>
+          <button type="button" data-step="3" class="ms-btn">
+            <div class="ms-top"><span>③ 完稿驗收 🎉</span><span class="tabular-nums">30%</span></div>
+            <p>解鎖全額並升起四季謝幕煙火</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="card-head-row">
+          <div>
+            <h3>拖曳式參考板（支援上傳你自己的圖片！）</h3>
+            <p class="muted-sm">拖曳色票或上傳參考圖排列構圖。</p>
+          </div>
+          <label class="btn-accent sm upload-label">
+            ＋ 上傳參考圖片
+            <input type="file" id="moodUpload" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="moodboard" class="mood-grid">
+          <div draggable="true" class="mood-item" style="background:#F7F3EA;color:#2F2D2B;border-color:#DDD5C5;">#1 和紙米白</div>
+          <div draggable="true" class="mood-item" style="background:#6B7D88;color:#FAF7F2;border-color:#5A6B75;">#2 霧藍灰</div>
+          <div draggable="true" class="mood-item" style="background:#C96A55;color:#FAF7F2;border-color:#B15743;">#3 焙茶珊瑚</div>
+          <div draggable="true" class="mood-item mood-subtle">光影：夏夜螢火微塵</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 巡禮指南 / FAQ -->
+  <section id="guide" class="section-pad">
+    <div class="wrap">
+      <h2 class="guide-heading">四季巡禮與託管指南</h2>
+      <div class="guide-grid">
+        <div class="paper-card guide-card">
+          <div class="guide-num">01 / 為什麼分四季？</div>
+          <p>把人設、主視覺、出版與拆件分季，能直接對應交期與審稿節奏，減少跨領域溝通落差。</p>
+        </div>
+        <div class="paper-card guide-card">
+          <div class="guide-num">02 / 白晝與黑夜模式</div>
+          <p>白天適合對色與合約審閱；夜間採低眩光暮色分層（春夜草浪、夏夜螢火、秋夜銀杏、冬夜町燈），不死黑。</p>
+        </div>
+        <div class="paper-card guide-card">
+          <div class="guide-num">03 / 防跑單與防盜</div>
+          <p>採階段里程碑託管，草稿與線稿階段附動態浮水印，驗收完成後才釋出尾款與原檔。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>委tour 繪圖委託交易平台</strong>｜日系文青四季策展版</div>
+      <div>專案統籌：張成癮 ｜ 對外聯絡人：胡景春</div>
+    </div>
+  </footer>
+
+  <!-- 發布委託 Modal -->
+  <div id="commissionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="paper-card modal-card">
+      <div class="card-head-row">
+        <h3 id="modalTitle">快速發布繪圖委託</h3>
+        <button type="button" id="closeModalBtn" class="icon-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-form">
+        <select id="modalSeasonSelect">
+          <option value="spring">🌸 春・VTuber 立繪 / 角色設定</option>
+          <option value="summer" selected>☀️ 夏・品牌主視覺 / 祭典海報</option>
+          <option value="autumn">🍁 秋・書籍封面 / 專輯與背景</option>
+          <option value="winter">❄️ 冬・Live2D 拆件 / 表情差分</option>
+        </select>
+        <input type="text" placeholder="委託標題（例：夏夜螢火祭主視覺）" />
+        <input id="modalBudgetInput" type="text" value="NT$ 14,500" class="tabular-nums" />
+        <button type="button" id="submitModalBtn" class="btn-accent full">送出並啟用金流託管（升起謝幕煙火）</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
